@@ -17,7 +17,8 @@
       <a class="navbar-brand d-flex align-items-center" href="landing-page.html">
         <span class="fw-bold text-primary">LingoFy</span>
       </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#userNav" aria-controls="userNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#userNav"
+        aria-controls="userNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="userNav">
@@ -34,7 +35,7 @@
         <i class="bi bi-speedometer2 me-2"></i>Dashboard
       </a>
     </div>
-    
+
     <div class="card border-0 shadow-sm mb-4">
       <div class="card-body p-4">
         <div class="row align-items-center">
@@ -87,17 +88,20 @@
 
     <ul class="nav nav-tabs mb-4" id="profileTabs" role="tablist">
       <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button" role="tab">
+        <button class="nav-link active" id="info-tab" data-bs-toggle="tab" data-bs-target="#info" type="button"
+          role="tab">
           <i class="bi bi-person me-2"></i>Personal Information
         </button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button" role="tab">
+        <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button"
+          role="tab">
           <i class="bi bi-check-circle me-2"></i>Completed Tests
         </button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab">
+        <button class="nav-link" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button"
+          role="tab">
           <i class="bi bi-clock me-2"></i>Pending Tests
         </button>
       </li>
@@ -182,7 +186,8 @@
             <span class="text-info">Lingo</span><span class="text-primary">fy</span>
           </h5>
           <p class="text-white-50 small mb-3">
-            Test your language level with confidence. Master languages through comprehensive assessments designed for students and educators.
+            Test your language level with confidence. Master languages through comprehensive assessments designed for
+            students and educators.
           </p>
           <div class="d-flex gap-3">
             <a href="#" class="text-white-50" style="font-size: 1.5rem;" title="Facebook">
@@ -269,10 +274,10 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.3/dist/sweetalert2.all.min.js"></script>
   <script src="../js/user/profile.js">  </script>
   <script>
-    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    document.getElementById('newsletterForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const email = this.querySelector('input[type="email"]').value;
-      
+
       Swal.fire({
         icon: 'success',
         title: 'Subscribed!',
@@ -280,22 +285,22 @@
         confirmButtonColor: '#0d6efd',
         timer: 2000
       });
-      
+
       this.reset();
     });
   </script>
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
       const userNavItems = document.getElementById('userNavItems');
       const dashboardLinkBtn = document.getElementById('dashboardLink');
-      
+
       if (currentUser) {
         if (dashboardLinkBtn) {
           const dashboardLink = currentUser.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html';
           dashboardLinkBtn.href = dashboardLink;
         }
-        
+
         if (userNavItems) {
           const dashboardLink = currentUser.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html';
           userNavItems.innerHTML = `
@@ -329,11 +334,12 @@
             </ul>
           </li>
         `;
-      } else {
-        window.location.href = 'login.html';
+        } else {
+          window.location.href = 'login.html';
+        }
       }
     });
-    
+
     function logout() {
       localStorage.removeItem('currentUser');
       window.location.href = 'landing-page.html';
@@ -342,4 +348,3 @@
 </body>
 
 </html>
-
